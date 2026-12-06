@@ -1,0 +1,27 @@
+:root{--bg:#f3f6fb;--card:#fff;--fg:#14213d;--mut:#55627d;--line:#d5deec;--acc:#2448d8;--on:#fff;--ok:#14764a;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#172037;--fg:#e8edf8;--mut:#9eabc8;--line:#2b385a;--acc:#8ea6ff;--on:#0e1424;--ok:#62d6a0;--bad:#ff9b93;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Figtree,system-ui,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:1.8rem}h1 span{color:var(--acc);font-family:"JetBrains Mono",monospace;font-weight:400}
+h2{font-size:1.35rem}h3{font-size:1.05rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+button,.btn{font:600 .95rem Figtree,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none}
+button.main,nav button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section,form{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
+input,textarea,select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+.mut{color:var(--mut);font-size:.92rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.num{font:600 1.35rem "JetBrains Mono",monospace}
+.pre{white-space:pre-wrap}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vid{padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px}.vid img{width:100%;border-radius:4px}
+.chat{max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.check{flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:1rem}.check input{width:auto}

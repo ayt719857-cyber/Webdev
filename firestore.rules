@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Public profile: any logged-in user can read, only the owner can change it.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if me(uid);
+      // Clients, salaries and checklist: only the owner.
+      match /private/{doc} { allow read, write: if me(uid); }
+      match /clients/{id} { allow read, write: if me(uid); }
+    }
+
+    match /groups/{gid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      // A user may only add or remove themselves; the owner always stays.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([request.auth.uid])
+        && resource.data.members.toSet().difference(request.resource.data.members.toSet()).hasOnly([request.auth.uid])
+        && resource.data.ownerId in request.resource.data.members;
+
+      match /messages/{mid} {
+        function member() { return signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.members; }
+        allow read: if member();
+        allow create: if member() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+        allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}
